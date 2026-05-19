@@ -77,4 +77,14 @@ public class World {
 
 		return null;
 	}
+
+	public Country addCountry(String code, String iso3, String name) {
+		if (getCountryByCode(code) != null) {
+			throw new IllegalArgumentException("Countrycode already exists!");
+		}
+
+		Country newCountry = new Country(code, iso3, name, "", "", "", 0.0, 3, "", 0.0, 0.0);
+		allCountries.add(newCountry);
+		return newCountry;
+	}
 }
